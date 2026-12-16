@@ -313,5 +313,25 @@ open_questions:
   per customer id.
 - Whether gift flag on order (R8) applies to all lines or per line.
 - Whether original shipping fee refund (R5) is per order or per line.
-mold_version: 1
+mold_version: 2
 conversation_log: conversations/halden-trail-01a27fa4-86c/halden-order-1.jsonl
+policy:
+  versions:
+  - effective_from: '2026-12-14T20:00:00Z'
+    params: {}
+    source: change:halden-change-1
+changes:
+- order_id: halden-change-1
+  effective_from: '2026-12-14T20:00:00Z'
+  change_text: 'Our holiday returns policy starts now. Orders delivered from November
+    15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit
+    for late returns gets a 10% bonus on the credit amount, after the label fee. And
+    finance wants to see more of the refunds: the approval limit drops to $150. Everything
+    else stays the same.'
+  kind: logic
+  rules_changed: []
+  what_the_code_must_do: 'Our holiday returns policy starts now. Orders delivered
+    from November 15 to December 31 get 45 days for a full refund; other orders keep
+    30. Store credit for late returns gets a 10% bonus on the credit amount, after
+    the label fee. And finance wants to see more of the refunds: the approval limit
+    drops to $150. Everything else stays the same.'
