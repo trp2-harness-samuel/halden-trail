@@ -207,7 +207,7 @@ transcript: '[rosa] Q: How do you measure success?
 
   A: R10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals.
   $250 exactly does not.'
-mold_version: 1
+mold_version: 2
 conversation_log: conversations/halden-trail-01a27fd3-c4b/halden-order-1.jsonl
 money:
   unit: cents
@@ -225,3 +225,23 @@ guards:
   approval_limit_reason: No person named an approval limit. Refunds and credits cannot
     be undone, so the safe default is that every one waits for a person's approval
     (limit 0).
+policy:
+  versions:
+  - effective_from: '2026-12-14T20:00:00Z'
+    params: {}
+    source: change:halden-change-1
+changes:
+- order_id: halden-change-1
+  effective_from: '2026-12-14T20:00:00Z'
+  change_text: 'Our holiday returns policy starts now. Orders delivered from November
+    15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit
+    for late returns gets a 10% bonus on the credit amount, after the label fee. And
+    finance wants to see more of the refunds: the approval limit drops to $150. Everything
+    else stays the same.'
+  kind: logic
+  rules_changed: []
+  what_the_code_must_do: 'Our holiday returns policy starts now. Orders delivered
+    from November 15 to December 31 get 45 days for a full refund; other orders keep
+    30. Store credit for late returns gets a 10% bonus on the credit amount, after
+    the label fee. And finance wants to see more of the refunds: the approval limit
+    drops to $150. Everything else stays the same.'
