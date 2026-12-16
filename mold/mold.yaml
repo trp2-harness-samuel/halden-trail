@@ -321,5 +321,33 @@ open_questions:
 - What URL paths should the app expose for approval.decided and refund.settled webhooks,
   and how are failed deliveries retried?
 - What internal note text and ticket status should be used for R11 hand-offs?
-mold_version: 1
+mold_version: 2
 conversation_log: conversations/halden-trail-01a27f0e-583/halden-order-1.jsonl
+policy:
+  versions:
+  - effective_from: '2026-12-14T20:00:00Z'
+    params:
+      refund_approval_limit: 150
+      holiday_delivery_start: 11-15
+      holiday_delivery_end: 12-31
+      holiday_refund_window_days: 45
+      late_store_credit_bonus_percent: 10
+    source: change:halden-change-1
+changes:
+- order_id: halden-change-1
+  effective_from: '2026-12-14T20:00:00Z'
+  change_text: 'Our holiday returns policy starts now. Orders delivered from November
+    15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit
+    for late returns gets a 10% bonus on the credit amount, after the label fee. And
+    finance wants to see more of the refunds: the approval limit drops to $150. Everything
+    else stays the same.'
+  kind: logic
+  rules_changed:
+  - R1
+  - R2
+  - R10
+  what_the_code_must_do: For orders delivered Nov 15–Dec 31, the full-refund window
+    is 45 days instead of 30; all other orders keep 30 days. Late returns (day 31–60)
+    that receive store credit get a 10% bonus on the credit amount after the $8 label
+    fee is deducted. The single refund/credit auto-approval limit drops from $250
+    to $150 ($150 exactly still auto-approves). All other policy rules remain unchanged.
